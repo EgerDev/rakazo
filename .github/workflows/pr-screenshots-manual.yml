@@ -18,7 +18,7 @@ permissions:
 jobs:
   head:
     name: Find the head commit
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 5
     permissions:
       pull-requests: read

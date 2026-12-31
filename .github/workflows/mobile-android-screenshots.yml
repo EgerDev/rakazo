@@ -13,7 +13,7 @@ concurrency:
 jobs:
   screenshots:
     name: Capture Android UI
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 60
     services:
       postgres:

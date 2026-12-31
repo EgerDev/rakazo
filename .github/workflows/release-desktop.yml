@@ -17,7 +17,7 @@ concurrency:
 jobs:
   validate:
     name: Validate stable release
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     outputs:
       tag: ${{ steps.release.outputs.tag }}
       version: ${{ steps.release.outputs.version }}
@@ -483,7 +483,7 @@ jobs:
   publish:
     name: Attest and publish complete release
     needs: [validate, build]
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     timeout-minutes: 15
     permissions:
       actions: read
@@ -608,7 +608,7 @@ jobs:
     name: Submit the Windows installer to winget
     needs: [validate, publish]
     if: contains(needs.validate.outputs.platforms, '"windows"')
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     timeout-minutes: 15
     permissions: {}
     steps:
@@ -639,7 +639,7 @@ jobs:
     name: Release the snap to the Snap Store
     needs: [validate, publish]
     if: contains(needs.validate.outputs.platforms, '"linux"')
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     timeout-minutes: 30
     permissions:
       actions: read
