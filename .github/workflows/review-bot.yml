@@ -27,7 +27,7 @@ jobs:
         github.event.pull_request.head.repo.full_name == github.repository &&
         github.event.review.user.login == 'greptile-apps[bot]' &&
         contains(github.event.review.body, 'Reactivate Greptile')))
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 5
     permissions:
       issues: write

@@ -126,7 +126,7 @@ jobs:
 
   draft:
     needs: build
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     permissions:
       contents: write
     steps:

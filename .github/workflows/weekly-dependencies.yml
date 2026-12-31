@@ -16,7 +16,7 @@ concurrency:
 jobs:
   update:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 55
     permissions:
       contents: read
@@ -175,7 +175,7 @@ jobs:
   publish:
     needs: update
     if: needs.update.outputs.changed == 'true'
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 10
     permissions:
       contents: read

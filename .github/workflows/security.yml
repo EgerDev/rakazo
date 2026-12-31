@@ -19,7 +19,7 @@ jobs:
   changes:
     name: CodeQL languages
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 5
     outputs:
       languages: ${{ steps.langs.outputs.languages }}
@@ -57,7 +57,7 @@ jobs:
   dependency-review:
     name: Dependency review
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 5
     steps:
       - uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
@@ -73,7 +73,7 @@ jobs:
     if: >-
       !cancelled() &&
       (github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.languages != '[]')
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 30
     permissions:
       contents: read

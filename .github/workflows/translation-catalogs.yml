@@ -35,7 +35,7 @@ jobs:
     name: Extract catalogs
     # A manual run from another branch would base the sync PR on unmerged work.
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 10
     permissions:
       contents: read
@@ -70,7 +70,7 @@ jobs:
   translate:
     name: Translate new strings
     needs: extract
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 30
     permissions:
       contents: read
@@ -123,7 +123,7 @@ jobs:
   publish:
     name: Update catalog PR
     needs: translate
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 10
     permissions:
       contents: read

@@ -37,7 +37,7 @@ concurrency:
 jobs:
   screenshot-context:
     name: Gather screenshot context
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 5
     permissions:
       actions: read
@@ -130,7 +130,7 @@ jobs:
   baseline:
     needs: screenshot-context
     if: needs.screenshot-context.outputs.trusted == 'true' && !needs.screenshot-context.outputs.views
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     continue-on-error: true
     timeout-minutes: 18
     permissions:
@@ -168,7 +168,7 @@ jobs:
     name: Screenshot the change
     needs: [screenshot-context, baseline]
     if: always() && !cancelled() && needs.screenshot-context.result == 'success' && needs.screenshot-context.outputs.pr != ''
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 40
     # Only Codex uses the shared login; other agents get a run-specific group.
     concurrency:
@@ -479,7 +479,7 @@ jobs:
     name: Add screenshots to the pull request
     needs: screenshots
     if: always() && !cancelled() && needs.screenshots.result == 'success' && needs.screenshots.outputs.result != ''
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 10
     concurrency:
       group: pr-screenshot-publication-${{ inputs.pull_request }}

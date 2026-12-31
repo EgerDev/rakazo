@@ -19,7 +19,7 @@ permissions:
 jobs:
   history:
     name: Add run to Playwright history
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 10
     # The shared history and dashboard are a read-modify-write, so runs take turns.
     # Each run's gallery and PR comment are published before this job and never wait on it.

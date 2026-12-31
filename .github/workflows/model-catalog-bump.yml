@@ -20,7 +20,7 @@ concurrency:
 jobs:
   update:
     name: Update pi packages and verify
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 20
     permissions:
       contents: read
@@ -86,7 +86,7 @@ jobs:
     name: Open bump PR
     needs: update
     if: needs.update.outputs.changed == 'true'
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 10
     permissions:
       contents: read

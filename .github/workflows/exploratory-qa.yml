@@ -46,7 +46,7 @@ jobs:
   explore:
     name: Explore features
     if: vars.EXPLORATORY_AGENT_ENABLED == 'true'
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     # Step timeouts add up to 105 minutes, leaving room for checkout and runner overhead.
     timeout-minutes: 120
     permissions:
@@ -132,7 +132,7 @@ jobs:
     name: File new bugs
     needs: explore
     if: ${{ always() && needs.explore.outputs.findings == 'true' }}
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 10
     permissions:
       contents: read
