@@ -44,7 +44,7 @@ jobs:
   installer-smoke:
     name: Compose installer smokes
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 5
     permissions:
       contents: read
@@ -57,7 +57,7 @@ jobs:
   validate:
     name: Validate ${{ matrix.name }} image
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 90
     permissions:
       contents: read
@@ -127,7 +127,7 @@ jobs:
   check:
     name: Check whether edge needs a build
     if: github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 5
     permissions:
       contents: read
@@ -201,7 +201,7 @@ jobs:
             dockerfile: infra/sandboxes/computer/Dockerfile
             context: infra/sandboxes/computer
           - arch: amd64
-            runner: ubuntu-latest
+            runner: instabox-medium
           - arch: arm64
             runner: ubuntu-24.04-arm
     steps:
@@ -238,7 +238,7 @@ jobs:
     needs: [check]
     # Each Depot image is checked, tagged, and attested in this job without a second runner.
     # Per-image locks bound builds and protect moving tags while other CI runs independently.
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 60
     permissions:
       contents: read
@@ -348,7 +348,7 @@ jobs:
     if: >-
       !cancelled() && github.event_name != 'pull_request' && needs.build.result == 'success'
     needs: [build]
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 15
     permissions:
       contents: read
